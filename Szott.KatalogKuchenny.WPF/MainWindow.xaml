@@ -1,0 +1,90 @@
+﻿<Window x:Class="Szott.KatalogKuchenny.WPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Szott.KatalogKuchenny.WPF"
+        mc:Ignorable="d"
+        Title="Katalog Przyborów Kuchennych" Height="450" Width="800">
+    <Grid Background="#F5F5F5">
+        <DockPanel Margin="15">
+            <Border DockPanel.Dock="Top" Background="White" CornerRadius="5" Padding="10" Margin="0,0,0,15">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch">
+                    <TextBlock Text="Katalog Kuchenny" FontSize="24" FontWeight="Bold" Foreground="#2C3E50" VerticalAlignment="Center"/>
+                    <Separator Width="20" Background="Transparent"/>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <TextBlock Text="Szukaj:" VerticalAlignment="Center" Margin="0,0,10,0" Foreground="#7F8C8D"/>
+                        <TextBox Text="{Binding FilterText, UpdateSourceTrigger=PropertyChanged}" 
+                             Width="250" VerticalContentAlignment="Center" Padding="5,2" Height="30"
+                             BorderBrush="#BDC3C7"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <StatusBar DockPanel.Dock="Bottom" Background="#ECF0F1" Margin="0,10,0,0">
+                <StatusBarItem>
+                    <TextBlock Text="{Binding StatusMessage}" Foreground="#7F8C8D" FontSize="11"/>
+                </StatusBarItem>
+            </StatusBar>
+
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Bottom" Margin="0,10,0,0">
+                <Button Content="✚ Dodaj Produkt" Command="{Binding AddCommand}" 
+                    Width="120" Height="35" Background="#27AE60" Foreground="White" FontWeight="Bold" BorderThickness="0" Margin="0,0,10,0"/>
+
+                <Button Content="✎ Edytuj" Command="{Binding EditCommand}" 
+                    Width="120" Height="35" Background="#2980B9" Foreground="White" FontWeight="Bold" BorderThickness="0" Margin="0,0,10,0"/>
+
+                <Button Content="🗑 Usuń" Command="{Binding DeleteCommand}" 
+                    Width="120" Height="35" Background="#C0392B" Foreground="White" FontWeight="Bold" BorderThickness="0"/>
+
+                <Button Content="Zarządzaj Producentami" Command="{Binding ManageProducersCommand}" 
+                    Width="150" Margin="50,5,5,5" Background="LightBlue"/>
+            </StackPanel>
+
+            <Border Background="White" CornerRadius="5" Padding="5">
+                <DataGrid ItemsSource="{Binding ProductsView}" 
+                      SelectedItem="{Binding SelectedProduct}" 
+                      IsReadOnly="True" 
+                      AutoGenerateColumns="False" 
+                      CanUserAddRows="False"
+                      SelectionMode="Single"
+                      BorderThickness="0"
+                      GridLinesVisibility="Horizontal"
+                      HorizontalGridLinesBrush="#ECF0F1"
+                      RowHeight="30"
+                      FontSize="13">
+
+                    <DataGrid.InputBindings>
+                        <MouseBinding MouseAction="LeftDoubleClick" Command="{Binding EditCommand}" />
+                    </DataGrid.InputBindings>
+
+                    <DataGrid.ColumnHeaderStyle>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="Background" Value="#F8F9FA"/>
+                            <Setter Property="Padding" Value="10,5"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                            <Setter Property="BorderBrush" Value="#DDE1E3"/>
+                        </Style>
+                    </DataGrid.ColumnHeaderStyle>
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="40"/>
+                        <DataGridTextColumn Header="Model Produktu" Binding="{Binding ModelName}" Width="*"/>
+                        <DataGridTextColumn Header="Producent" Binding="{Binding Producer.Name}" Width="170"/>
+                        <DataGridTextColumn Header="Kategoria" Binding="{Binding Category}" Width="120"/>
+                        <DataGridTextColumn Header="Cena" Binding="{Binding Price, StringFormat={}{0:N2} zł}" Width="100">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="HorizontalAlignment" Value="Right" />
+                                    <Setter Property="Margin" Value="0,0,10,0"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+        </DockPanel>
+    </Grid>
+</Window>

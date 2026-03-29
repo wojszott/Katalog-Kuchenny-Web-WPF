@@ -1,0 +1,33 @@
+﻿<Window x:Class="Szott.KatalogKuchenny.WPF.ProducerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Szott.KatalogKuchenny.WPF"
+        mc:Ignorable="d"
+        Title="ProducerWindow" Height="450" Width="800">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Label Content="Nazwa:" Grid.Row="0" Grid.Column="0" Margin="0,0,10,10"/>
+        <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" 
+                 Grid.Row="0" Grid.Column="1" Margin="0,0,0,10" VerticalContentAlignment="Center"/>
+
+        <Label Content="Kraj:" Grid.Row="1" Grid.Column="0" Margin="0,0,10,10"/>
+        <TextBox Text="{Binding Country, UpdateSourceTrigger=PropertyChanged}" 
+                 Grid.Row="1" Grid.Column="1" Margin="0,0,0,10" VerticalContentAlignment="Center"/>
+
+        <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+            <Button Content="Zapisz" Width="80" Margin="0,0,10,0" Click="Save_Click" IsDefault="True"/>
+            <Button Content="Anuluj" Width="80" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>

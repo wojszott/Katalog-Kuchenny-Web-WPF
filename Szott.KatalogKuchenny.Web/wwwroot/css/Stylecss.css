@@ -1,0 +1,53 @@
+﻿:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --accent-color: #667eea;
+}
+
+body {
+    background-color: #f8f9fa;
+}
+
+/* Karta formularza i listy */
+.custom-form-card, .custom-list-card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 1rem 3rem rgba(0,0,0,0.175) !important;
+}
+
+/* Nagłówek */
+.custom-card-header {
+    background: var(--primary-gradient);
+    border: none;
+}
+
+/* Przyciski */
+.btn-primary-custom, .btn-save {
+    background: var(--primary-gradient);
+    color: white;
+    border: none;
+    transition: all 0.3s;
+}
+
+    .btn-primary-custom:hover, .btn-save:hover {
+        transform: translateY(-2px);
+        color: white;
+        box-shadow: 0 5px 15px rgba(118, 75, 162, 0.4);
+        filter: brightness(1.1);
+    }
+
+/* Pola tekstowe */
+.custom-field input:focus, .custom-field select:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25);
+}
+
+.form-section-title {
+    font-weight: bold;
+    color: #444;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 8px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
